@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../utils/formatters.dart';
+import 'press_scale.dart';
 
 /// Round avatar showing the user's initials on a soft pastel gradient.
 class UserAvatar extends StatelessWidget {
@@ -20,29 +21,33 @@ class UserAvatar extends StatelessWidget {
       message: name.trim().isEmpty ? 'Profile' : name.trim(),
       child: Semantics(
         button: onTap != null,
-        child: Material(
-          shape: const CircleBorder(
-            side: BorderSide(color: AppColors.surface, width: 2),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Ink(
-            width: size,
-            height: size,
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  AppColors.aiGradientPeach,
-                  AppColors.aiGradientLavender,
-                ],
-              ),
+        child: PressScale(
+          enabled: onTap != null,
+          scale: PressScale.iconScale,
+          child: Material(
+            shape: const CircleBorder(
+              side: BorderSide(color: AppColors.surface, width: 2),
             ),
-            child: InkWell(
-              onTap: onTap,
-              child: Center(
-                child: ExcludeSemantics(
-                  child: Text(initialsOf(name), style: style),
+            clipBehavior: Clip.antiAlias,
+            child: Ink(
+              width: size,
+              height: size,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.aiGradientPeach,
+                    AppColors.aiGradientLavender,
+                  ],
+                ),
+              ),
+              child: InkWell(
+                onTap: onTap,
+                child: Center(
+                  child: ExcludeSemantics(
+                    child: Text(initialsOf(name), style: style),
+                  ),
                 ),
               ),
             ),

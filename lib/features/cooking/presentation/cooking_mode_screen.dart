@@ -20,7 +20,7 @@ import 'widgets/cooking_step_page.dart';
 import 'widgets/ingredient_checklist_page.dart';
 
 /// Full-screen cooking flow: an ingredient checklist, one step per page
-/// (swipe or Back / Next) with timers, then "Done! Masarap!".
+/// (swipe or Back / Next) with timers, then "Mmm! Masarap!".
 /// Keeps the screen on while open.
 class CookingModeScreen extends ConsumerStatefulWidget {
   const CookingModeScreen({super.key, required this.recipeId, this.portions});
@@ -227,7 +227,10 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
                       ),
                       for (var i = 0; i < _steps.length; i++)
                         CookingStepPage(step: _steps[i], timer: _timers[i]),
-                      CookingDonePage(recipe: recipe),
+                      CookingDonePage(
+                        recipe: recipe,
+                        active: _page == _donePage,
+                      ),
                     ],
                   ),
                 ),

@@ -8,6 +8,7 @@ import '../../../core/constants/app_info.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/press_scale.dart';
 import '../../../core/widgets/food_image.dart';
 import '../../../core/widgets/page_list_view.dart';
 import '../../../core/widgets/portion_stepper.dart';
@@ -361,10 +362,13 @@ class _FavouriteRow extends StatelessWidget {
             ),
           ),
         ),
-        IconButton(
-          tooltip: 'Remove ${recipe.title} from favourites',
-          onPressed: onRemove,
-          icon: const Icon(Icons.favorite_rounded, color: AppColors.danger),
+        PressScale(
+          scale: PressScale.iconScale,
+          child: IconButton(
+            tooltip: 'Remove ${recipe.title} from favourites',
+            onPressed: onRemove,
+            icon: const Icon(Icons.favorite_rounded, color: AppColors.danger),
+          ),
         ),
       ],
     );

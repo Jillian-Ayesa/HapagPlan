@@ -11,6 +11,7 @@ import '../../../core/widgets/page_list_view.dart';
 import '../../../core/widgets/ai_search_bar.dart';
 import '../../../core/widgets/circle_icon_button.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/fade_slide_in.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/meal_plan_card.dart';
 import '../../../core/widgets/section_header.dart';
@@ -37,16 +38,26 @@ class HomeScreen extends ConsumerWidget {
         children: [
           _TopBar(name: name),
           const SizedBox(height: AppSpacing.xxl),
-          _Greeting(name: name),
+          // Sections drift in one after another, top to bottom.
+          FadeSlideIn(child: _Greeting(name: name)),
           const SizedBox(height: AppSpacing.xl),
-          AiSearchBar(
-            hintText: 'Search for a recipe...',
-            onTap: () => context.go(AppRoutes.assistant),
+          FadeSlideIn(
+            delay: FadeSlideIn.step,
+            child: AiSearchBar(
+              hintText: 'Search for a recipe...',
+              onTap: () => context.go(AppRoutes.assistant),
+            ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          const _WeekGlanceCard(),
+          FadeSlideIn(
+            delay: FadeSlideIn.step * 2,
+            child: const _WeekGlanceCard(),
+          ),
           const SizedBox(height: AppSpacing.xxl),
-          const _TodaysPlanSection(),
+          FadeSlideIn(
+            delay: FadeSlideIn.step * 3,
+            child: const _TodaysPlanSection(),
+          ),
         ],
       ),
     );
@@ -84,8 +95,7 @@ class _TopBar extends StatelessWidget {
   }
 }
 
-/// "Hello, Ana 👋" and the big title. The first word sits in a white
-/// rounded box, like the "AI" badge in the design.
+/// "Hello, Ana 👋" and the big title.
 class _Greeting extends StatelessWidget {
   const _Greeting({required this.name});
 
@@ -108,30 +118,7 @@ class _Greeting extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         Semantics(
           header: true,
-          label: 'Ano ang ulam?',
-          excludeSemantics: true,
-          child: Text.rich(
-            TextSpan(
-              children: [
-                WidgetSpan(
-                  alignment: PlaceholderAlignment.middle,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: 2,
-                    ),
-                    decoration: const BoxDecoration(
-                      color: AppColors.surface,
-                      borderRadius: AppRadius.smAll,
-                    ),
-                    child: Text('Ano', style: titleStyle),
-                  ),
-                ),
-                const TextSpan(text: ' ang ulam?'),
-              ],
-            ),
-            style: titleStyle,
-          ),
+          child: Text('Ano ang ulam?', style: titleStyle),
         ),
       ],
     );
@@ -298,15 +285,18 @@ class _TodaysPlanSection extends ConsumerWidget {
               for (final (index, meal) in meals.indexed)
                 if (ref.watch(recipeByIdProvider(meal.recipeId))
                     case final recipe?)
-                  SizedBox(
-                    width: 160,
-                    child: MealPlanCard(
-                      mealTypeLabel: meal.mealType.label,
-                      title: recipe.title,
-                      imageUrl: recipe.imageUrl,
-                      detail: formatMinutes(recipe.totalMinutes),
-                      glowColor: _glows[index % _glows.length],
-                      onTap: () => context.push(AppRoutes.recipe(recipe.id)),
+                  FadeSlideIn(
+                    delay: FadeSlideIn.step * (4 + index),
+                    child: SizedBox(
+                      width: 160,
+                      child: MealPlanCard(
+                        mealTypeLabel: meal.mealType.label,
+                        title: recipe.title,
+                        imageUrl: recipe.imageUrl,
+                        detail: formatMinutes(recipe.totalMinutes),
+                        glowColor: _glows[index % _glows.length],
+                        onTap: () => context.push(AppRoutes.recipe(recipe.id)),
+                      ),
                     ),
                   ),
             ],

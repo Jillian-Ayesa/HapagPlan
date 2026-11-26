@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
+import 'press_scale.dart';
 
 /// White, slightly transparent card with large rounded corners and a very
 /// soft shadow. [glowColor] adds the pastel wash that fades down from the top
@@ -39,7 +40,7 @@ class GlassCard extends StatelessWidget {
       );
     }
 
-    return DecoratedBox(
+    final card = DecoratedBox(
       decoration: BoxDecoration(
         color: glow == null ? color : null,
         gradient: glow == null
@@ -56,5 +57,6 @@ class GlassCard extends StatelessWidget {
       ),
       child: content,
     );
+    return PressScale(enabled: onTap != null, child: card);
   }
 }

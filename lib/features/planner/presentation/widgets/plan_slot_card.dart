@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/press_scale.dart';
 import '../../../../core/widgets/food_image.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/widgets/info_pill.dart';
@@ -52,13 +53,16 @@ class PlanSlotCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: _header(textTheme, cost)),
-              IconButton(
-                tooltip: 'Remove $slot from plan',
-                onPressed: onRemove,
-                visualDensity: VisualDensity.compact,
-                icon: const Icon(
-                  Icons.delete_outline_rounded,
-                  color: AppColors.textMuted,
+              PressScale(
+                scale: PressScale.iconScale,
+                child: IconButton(
+                  tooltip: 'Remove $slot from plan',
+                  onPressed: onRemove,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(
+                    Icons.delete_outline_rounded,
+                    color: AppColors.textMuted,
+                  ),
                 ),
               ),
             ],

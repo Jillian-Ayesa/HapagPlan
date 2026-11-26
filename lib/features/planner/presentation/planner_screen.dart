@@ -8,6 +8,7 @@ import '../../../app/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/press_scale.dart';
 import '../../../core/widgets/circle_icon_button.dart';
 import '../../../core/widgets/page_list_view.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -100,14 +101,16 @@ class _NewPlanButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton.icon(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        minimumSize: const Size(0, 48),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+    return PressScale(
+      child: ElevatedButton.icon(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        ),
+        icon: const Icon(Icons.add_rounded, size: 20),
+        label: const Text('New plan'),
       ),
-      icon: const Icon(Icons.add_rounded, size: 20),
-      label: const Text('New plan'),
     );
   }
 }

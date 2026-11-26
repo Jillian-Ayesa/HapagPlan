@@ -4,6 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import 'nav_icon.dart';
+import 'press_scale.dart';
 
 /// The floating white pill bottom bar from the design: five round icon
 /// buttons, no labels. The selected tab is a solid blue circle; the AI
@@ -108,29 +109,32 @@ class _NavButton extends StatelessWidget {
       selected: selected,
       child: Tooltip(
         message: item.label,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOut,
-          width: FloatingNavBar.buttonSize,
-          height: FloatingNavBar.buttonSize,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: selected
-                ? AppColors.primary
-                : (showGradient ? null : AppColors.navButton),
-            gradient: showGradient ? _assistantGradient : null,
-          ),
-          child: Material(
-            type: MaterialType.transparency,
-            shape: const CircleBorder(),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onTap,
-              child: Center(
-                child: NavIcon(
-                  item.icon,
-                  size: 26,
-                  color: selected ? AppColors.onPrimary : AppColors.text,
+        child: PressScale(
+          scale: PressScale.iconScale,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
+            width: FloatingNavBar.buttonSize,
+            height: FloatingNavBar.buttonSize,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: selected
+                  ? AppColors.primary
+                  : (showGradient ? null : AppColors.navButton),
+              gradient: showGradient ? _assistantGradient : null,
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              shape: const CircleBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onTap,
+                child: Center(
+                  child: NavIcon(
+                    item.icon,
+                    size: 26,
+                    color: selected ? AppColors.onPrimary : AppColors.text,
+                  ),
                 ),
               ),
             ),

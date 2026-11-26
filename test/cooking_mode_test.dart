@@ -180,7 +180,7 @@ void main() {
       expect(find.text('Next'), findsNothing);
       await tester.tap(find.text('Finish'));
       await tester.pumpAndSettle();
-      expect(find.text('Done! Masarap!'), findsOneWidget);
+      expect(find.text('Mmm! Masarap!'), findsOneWidget);
 
       await tester.tap(find.text('Back to Home'));
       await tester.pumpAndSettle();

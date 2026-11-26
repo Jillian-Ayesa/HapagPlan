@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import 'press_scale.dart';
 
 /// Round icon button used for menu, bell, back, bookmark and heart actions.
 /// White by default; pass [backgroundColor] and [iconColor] for variants
@@ -38,18 +39,26 @@ class CircleIconButton extends StatelessWidget {
       child: Semantics(
         button: true,
         enabled: onPressed != null,
-        child: Material(
-          color: backgroundColor,
-          shape: const CircleBorder(),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onPressed,
-            child: SizedBox.square(
-              dimension: size,
-              child: Center(
-                child:
-                    child ??
-                    Icon(icon, size: iconSize ?? size * 0.46, color: iconColor),
+        child: PressScale(
+          enabled: onPressed != null,
+          scale: PressScale.iconScale,
+          child: Material(
+            color: backgroundColor,
+            shape: const CircleBorder(),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onPressed,
+              child: SizedBox.square(
+                dimension: size,
+                child: Center(
+                  child:
+                      child ??
+                      Icon(
+                        icon,
+                        size: iconSize ?? size * 0.46,
+                        color: iconColor,
+                      ),
+                ),
               ),
             ),
           ),
