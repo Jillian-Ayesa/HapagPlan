@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches AppColors.gradientPeach so the launch screen blends into the app. -->
+    <color name="launch_background">#FFFFE8E1</color>
+    <!-- Launcher icon and Android 12+ splash icon background: the logo's lavender. -->
+    <color name="ic_launcher_background">#FFEEE6F8</color>
+</resources>
