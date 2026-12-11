@@ -166,11 +166,11 @@ You can also add a single meal from any recipe: open it and tap **Add to plan**.
 
 ### Find a recipe
 
-1. Open the **Recipes** tab. Search by name, or browse by category chips (Ulam, Sabaw, Almusal, Merienda, Gulay).
+1. Open the **Recipes** tab. Search by name, or browse with the chips (All, Breakfast, Lunch, Dinner, Merienda, Ulam, Sabaw, Gulay).
 2. Tap the filter button to filter by diet, maximum cost and maximum time.
 3. Open a recipe to see its photo, prep and cook time, number served, approx. cost, ingredients, allergens and steps.
 4. Use **Portions** to change the servings. The ingredient amounts and cost scale automatically.
-5. Tap the **bookmark** icon on a recipe to save it as a **favourite**. Your favourites are listed in **Settings**.
+5. Tap the **heart** on a recipe card, or the **bookmark** icon on the recipe page, to save it as a **favourite**. Your favourites are listed in **Settings**.
 
 ### Cook
 
@@ -196,7 +196,7 @@ You can also add a single meal from any recipe: open it and tap **Add to plan**.
 
 ### Ask the assistant
 
-Open the **Assistant** tab and type a question, or tap a suggestion such as "Cheap ulam for 4", "What can I cook with chicken?" or "Make my week Halal". Answers come with recipe cards you can open. The assistant only suggests recipes that are safe for your allergies.
+Open the **Assistant** tab and type a question, or tap a suggestion such as "Cheap ulam for 4", "What can I cook with chicken?" or "Make my week Halal". Answers come with up to three recipe cards you can open (up to two when the built-in assistant answers instead of the AI). The assistant only suggests recipes that are safe for your allergies.
 
 ### Settings
 
